@@ -93,6 +93,8 @@ The rewriter and the runtime library are a copy of the C# test runner's (https:/
   Other files run untraced.
 - A field is not a local variable, so a method that changes a field of its own object, or a `Module`'s own variable, shows no change on that line.
   The change shows on the caller's line if the caller holds the object in a variable.
+- A `Shared` constructor is not traced, and neither is the line that sets a `Module`'s own variable.
+  .NET runs that code when the program first uses the variable, so its line would appear in the middle of another line.
 - A variable that a lambda shares with the method around it is reported twice when the lambda changes it: on the lambda's line, and on the line that called the lambda.
 - Several statements on one line make one event.
   A statement that covers several lines reports its first line.

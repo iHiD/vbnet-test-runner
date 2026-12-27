@@ -46,5 +46,8 @@ Module Program
         Dim tab = vbTab
         Dim path = "C:\maze"
         Dim ready = True
+        visits += 1
     End Sub
+
+    Dim visits As Integer = 0
 End Module

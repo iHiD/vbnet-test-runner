@@ -69,3 +69,4 @@
 @variable_changed	47	path	"C:\\\\maze"
 @line_started	48
 @variable_changed	48	ready	True
+@line_started	49

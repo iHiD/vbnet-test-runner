@@ -26,7 +26,9 @@ if (module.GetMemberReferences().Any(m => m.DeclaringType.FullName == "LineTrace
 
 using var runtime = AssemblyDefinition.ReadAssembly(runtimePath);
 var rewriter = new MethodRewriter(module, runtime.MainModule, sourcePath, sourceName);
-var methods = module.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody).ToList();
+// A Module's variables are set by its Shared constructor, which .NET runs when the program first uses one of them.
+// Tracing it would show the variable's line in the middle of the line that used it.
+var methods = module.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody && !(m.IsConstructor && m.IsStatic)).ToList();
 foreach (var method in methods) rewriter.Rewrite(method);
 
 assembly.Write(assemblyPath, new WriterParameters { WriteSymbols = true, SymbolWriterProvider = new PortablePdbWriterProvider() });
