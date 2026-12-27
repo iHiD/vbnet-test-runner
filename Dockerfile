@@ -39,6 +39,13 @@ RUN dotnet restore -a $TARGETARCH
 COPY src/Exercism.TestRunner.VBNet/ ./
 RUN dotnet publish -a $TARGETARCH --output /opt/test-runner --no-restore
 
+# Build the two parts of the line trace for bin/run-program.sh: the tool that rewrites a compiled program
+# so that it reports each line it runs, and the library that the rewritten program calls
+COPY src/LineTrace/ /line-trace/
+RUN dotnet publish /line-trace/Rewriter --output /opt/test-runner/line-trace && \
+    dotnet publish /line-trace/Runtime --output /opt/test-runner/line-trace && \
+    cp /line-trace/LineTrace.targets /opt/test-runner/line-trace/
+
 # Slim the pre-installed NuGet cache. The ReadyToRun compiler (crossgen2) and the runtime packs
 # move to /r2r-packages, so that only the shape build below sees them.
 RUN find /root/.nuget/packages -type f \( -name '*.nupkg' -o -name '*.snupkg' \) -delete && \
