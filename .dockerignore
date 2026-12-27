@@ -1,6 +1,8 @@
 *
 !bin/run.sh
 !bin/build-shapes.sh
+!bin/build-program.sh
+!bin/run-program.sh
 !shapes
 
 !src/Exercism.TestRunner.VBNet

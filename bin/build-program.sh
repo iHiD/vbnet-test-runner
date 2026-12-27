@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+
+# Synopsis:
+# Build the program in a folder once, so bin/run-program.sh can run it any number of times.
+
+# Arguments:
+# $1: path to the folder that holds the program and its project file
+
+# Output:
+# Nothing if the program builds. The built program is left in the folder's .build folder.
+# If the program doesn't build, the compiler's errors go to the error output and the exit code is the build's.
+
+# Example:
+# ./bin/build-program.sh path/to/program/folder/
+
+if [ "$#" -lt 1 ]; then
+    echo "usage: ./bin/build-program.sh path/to/program/folder/" >&2
+    exit 1
+fi
+
+cd "$1" || exit 1
+
+project=$(find . -maxdepth 1 -name '*.vbproj' | head -n 1)
+if [ -z "${project}" ]; then
+    echo "No project file found in $1" >&2
+    exit 1
+fi
+
+# By default a build leaves an MSBuild process and a compiler server running for the next build.
+# These settings turn both off, so that no process outlives this script.
+export MSBUILDDISABLENODEREUSE=1
+export DOTNET_CLI_USE_MSBUILD_SERVER=0
+
+build_output=$(dotnet build "${project}" --nologo --verbosity quiet --output .build \
+    -p:AssemblyName=program -p:UseSharedCompilation=false 2>&1)
+build_exit_code=$?
+
+if [ "${build_exit_code}" -ne 0 ]; then
+    echo "${build_output}" | sed "s|$(pwd -P)/||g" >&2
+fi
+
+exit "${build_exit_code}"

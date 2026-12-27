@@ -93,6 +93,23 @@ If the track changes an exercise's `.vbproj` (for example to bump a package vers
 1. Rebuild the image. The build log says `Built shape ...` for each shape, or `Skipping shape ...` if a template failed to build.
 1. Run an exercise with the new project file, and check that the runner does not print `Fast path not used: unknown project shape`.
 
+## Running a program
+
+`bin/build-program.sh <input-directory>` builds the program in a folder once with `dotnet build`.
+The folder holds the program's source files and one project file.
+The built program goes into a `.build` folder inside it.
+If the program builds, the script prints nothing and exits with 0.
+If it doesn't, the compiler's errors go to the error output and the exit code is the build's.
+The build leaves no process running when it ends.
+
+`bin/run-program.sh <input-directory>` runs the built program once, and doesn't build.
+The caller sets `INTEROP_CALLS` and `INTEROP_REPLIES` to the paths of two named pipes before it starts the script.
+The program inherits them, and its library uses them to send each call to the caller and read the reply.
+The program's output, error output and exit code are passed on unchanged.
+A caller that runs one program several times calls `build-program.sh` once and `run-program.sh` each time.
+
+`bin/run-program-tests-in-docker.sh` builds the image and tests both scripts on each program in `program-tests/`, with a stand-in for the caller on the other end of the pipes.
+
 [test-runners]: https://github.com/exercism/docs/tree/main/building/tooling/test-runners
 [golden]: https://ro-che.info/articles/2017-12-04-golden-tests
 [exercism]: https://exercism.io
