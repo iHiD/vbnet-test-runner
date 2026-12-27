@@ -1,0 +1,15 @@
+<Project>
+  <!-- bin/build-program.sh adds this file to the build of a student's program. It adds the runtime library
+       as a reference, and rewrites the compiled assembly straight after the compiler runs. -->
+  <ItemGroup>
+    <Reference Include="LineTrace.Runtime" HintPath="$(MSBuildThisFileDirectory)LineTrace.Runtime.dll" />
+  </ItemGroup>
+  <!-- The stamp file is newer than the assembly once it has been rewritten, so a build with nothing to compile skips this -->
+  <Target Name="LineTraceRewrite" AfterTargets="CoreCompile" Inputs="@(IntermediateAssembly)" Outputs="$(IntermediateOutputPath)LineTrace.stamp">
+    <ItemGroup>
+      <LineTraceReferenceFolder Include="@(ReferencePath->'%(RootDir)%(Directory)')" />
+    </ItemGroup>
+    <Exec Command="dotnet &quot;$(MSBuildThisFileDirectory)LineTrace.Rewriter.dll&quot; &quot;@(IntermediateAssembly->'%(FullPath)')&quot; &quot;$(MSBuildThisFileDirectory)LineTrace.Runtime.dll&quot; &quot;$(LineTraceFile)&quot; &quot;$(LineTraceFileName)&quot; @(LineTraceReferenceFolder->Distinct()->'&quot;%(Identity)&quot;', ' ')" />
+    <Touch Files="$(IntermediateOutputPath)LineTrace.stamp" AlwaysCreate="true" />
+  </Target>
+</Project>

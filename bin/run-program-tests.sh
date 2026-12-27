@@ -46,7 +46,7 @@ for test_dir in program-tests/*; do
     (
         while IFS= read -r call <&3; do
             [ "${call}" = "end" ] && break
-            echo "${call}" >>"${work_dir}/calls.txt"
+            printf "%s\n" "${call}" >>"${work_dir}/calls.txt"
             case "${call}" in @*) continue ;; esac
             echo "ok" >&4
         done

@@ -8,6 +8,9 @@
 !src/Exercism.TestRunner.VBNet
 src/Exercism.TestRunner.VBNet/bin
 src/Exercism.TestRunner.VBNet/obj
+!src/LineTrace
+src/LineTrace/*/bin
+src/LineTrace/*/obj
 .appends
 .git
 .github

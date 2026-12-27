@@ -1,0 +1,72 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines
+@line_started	28
+@variable_changed	28	total	0
+@line_started	29
+@variable_changed	29	seen	{}
+@line_started	30
+@variable_changed	30	i	1
+@line_started	31
+@line_started	6
+@variable_changed	6	number	1
+@variable_changed	6	doubled	2
+@line_started	7
+@variable_changed	31	total	2
+@line_started	32
+@variable_changed	32	seen	{1}
+@line_started	30
+@variable_changed	30	i	2
+@line_started	31
+@line_started	6
+@variable_changed	6	number	2
+@variable_changed	6	doubled	4
+@line_started	7
+@variable_changed	31	total	6
+@line_started	32
+@variable_changed	32	seen	{1, 2}
+@line_started	30
+@line_started	34
+@line_started	11
+@variable_changed	11	count	6
+@variable_changed	11	count	16
+@variable_changed	34	total	16
+@line_started	35
+@variable_changed	35	grow	<lambda>
+@line_started	36
+@line_started	35
+@variable_changed	35	total	116
+@variable_changed	36	total	116
+@line_started	37
+@line_started	15
+@variable_changed	15	limit	3
+@variable_changed	15	odd	1
+@line_started	16
+@variable_changed	37	odd	1
+@line_started	38
+@variable_changed	38	total	117
+@line_started	37
+@line_started	15
+@variable_changed	15	odd	3
+@line_started	16
+@variable_changed	37	odd	3
+@line_started	38
+@variable_changed	38	total	120
+@line_started	37
+@line_started	15
+@line_started	40
+@line_started	21
+@variable_changed	21	start	4
+@variable_changed	21	value	5
+@line_started	22
+@line_started	23
+@variable_changed	23	value	50
+@line_started	24
+@variable_changed	40	waited	50
+@line_started	41
+@line_started	42
+@line_started	46
+@variable_changed	46	tab	"\\t"
+@line_started	47
+@variable_changed	47	path	"C:\\\\maze"
+@line_started	48
+@variable_changed	48	ready	True
+@line_started	49
