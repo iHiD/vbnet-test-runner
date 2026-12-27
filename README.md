@@ -108,6 +108,8 @@ The program inherits them, and its library uses them to send each call to the ca
 The program's output, error output and exit code are passed on unchanged.
 A caller that runs one program several times calls `build-program.sh` once and `run-program.sh` each time.
 
+`bin/build-program.sh` and `bin/run-program.sh` each start by sending one line on the calls pipe, which names the runner's features: `@launched`, then `tests.results_per_test`, `tests.task_ids` and `programs.stdout`, separated by tabs.
+
 `bin/run-program-tests-in-docker.sh` builds the image and tests both scripts on each program in `program-tests/`, with a stand-in for the caller on the other end of the pipes.
 
 [test-runners]: https://github.com/exercism/docs/tree/main/building/tooling/test-runners
