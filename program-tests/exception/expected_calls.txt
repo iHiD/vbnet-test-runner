@@ -1,0 +1,7 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+program_started	0
+move	11
+@error_raised	runtime	3	System.IndexOutOfRangeException	Index was outside the bounds of the array.	file	Program.vb	raw	Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.\n   at Program.First(Int32[] steps) in Program.vb:line 3\n   at Program.Count(Int32[] steps) in Program.vb:line 7\n   at Program.Main() in Program.vb:line 12
+@error_frame_added	3	Program.vb	First
+@error_frame_added	7	Program.vb	Count
+@error_frame_added	12	Program.vb	Main

@@ -1,0 +1,3 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+@error_raised	compile	3	BC30451	'Jump' is not declared. It may be inaccessible due to its protection level.	file	Program.vb	start_column	9	raw	Program.vb(3,9): error BC30451: 'Jump' is not declared. It may be inaccessible due to its protection level.
+@error_raised	compile	4	BC30451	'Hop' is not declared. It may be inaccessible due to its protection level.	file	Program.vb	start_column	32	raw	Program.vb(4,32): error BC30451: 'Hop' is not declared. It may be inaccessible due to its protection level.
