@@ -39,6 +39,10 @@ RUN dotnet restore -a $TARGETARCH
 COPY src/Exercism.TestRunner.VBNet/ ./
 RUN dotnet publish -a $TARGETARCH --output /opt/test-runner --no-restore
 
+# Build the startup hook that sends each print with its line (see docs/programs/stdout_per_line.md)
+COPY stdout-per-line/StartupHook/ /stdout-per-line/
+RUN dotnet build /stdout-per-line --configuration release --output /opt/test-runner/stdout-per-line
+
 # Slim the pre-installed NuGet cache. The ReadyToRun compiler (crossgen2) and the runtime packs
 # move to /r2r-packages, so that only the shape build below sees them.
 RUN find /root/.nuget/packages -type f \( -name '*.nupkg' -o -name '*.snupkg' \) -delete && \

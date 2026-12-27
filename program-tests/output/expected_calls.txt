@@ -1,0 +1,8 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.stdout_per_line
+@stdout_written	8	Starting\n
+program_started	0
+move	3
+@stdout_written	4	moved\n
+@stdout_written	10	a\t
+@stdout_written	10	b\\c\n
+@stdout_written	11	3 moves
