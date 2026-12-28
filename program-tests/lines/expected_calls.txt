@@ -1,4 +1,4 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines	programs.structured_errors
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines	programs.structured_errors	programs.stdout_per_line
 @line_started	28
 @variable_changed	28	total	0
 @line_started	29
@@ -63,6 +63,7 @@
 @variable_changed	40	waited	50
 @line_started	41
 @line_started	42
+@stdout_written	42	120 50\n
 @line_started	46
 @variable_changed	46	tab	"\\t"
 @line_started	47

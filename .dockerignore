@@ -4,6 +4,9 @@
 !bin/build-program.sh
 !bin/program_errors.awk
 !bin/run-program.sh
+!stdout-per-line
+stdout-per-line/**/bin
+stdout-per-line/**/obj
 !shapes
 
 !src/Exercism.TestRunner.VBNet
