@@ -1,4 +1,4 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines	programs.structured_errors
 @line_started	28
 @variable_changed	28	total	0
 @line_started	29

@@ -10,6 +10,7 @@
 # Nothing if the program builds. The built program is left in the folder's .build folder.
 # It is rewritten so that it reports each line of Program.vb as it runs (see docs/programs/executed_lines.md).
 # If the program doesn't build, the compiler's errors go to the error output and the exit code is the build's.
+# The script also sends an error_raised event to the caller for each error.
 
 # Example:
 # ./bin/build-program.sh path/to/program/folder/
@@ -20,10 +21,12 @@ if [ "$#" -lt 1 ]; then
 fi
 
 if [ -n "${INTEROP_CALLS:-}" ]; then
-    printf '@launched\ttests.results_per_test\ttests.task_ids\tprograms.stdout\tprograms.executed_lines\n' > "${INTEROP_CALLS}"
+    printf '@launched\ttests.results_per_test\ttests.task_ids\tprograms.stdout\tprograms.executed_lines\tprograms.structured_errors\n' > "${INTEROP_CALLS}"
 fi
 
 line_trace_dir="$(cd "$(dirname "$0")/.." && pwd)/line-trace"
+
+runner_dir=$(cd "$(dirname "$0")/.." && pwd)
 
 cd "$1" || exit 1
 
@@ -47,7 +50,11 @@ build_output=$(dotnet build "${project}" --nologo --verbosity quiet --output .bu
 build_exit_code=$?
 
 if [ "${build_exit_code}" -ne 0 ]; then
-    echo "${build_output}" | sed "s|$(pwd -P)/||g" >&2
+    build_output=$(echo "${build_output}" | sed "s|$(pwd -P)/||g")
+    echo "${build_output}" >&2
+    if [ -n "${INTEROP_CALLS:-}" ]; then
+        echo "${build_output}" | awk -v mode=compile -v entry=Program.vb -f "${runner_dir}/bin/program_errors.awk" > "${INTEROP_CALLS}"
+    fi
 fi
 
 exit "${build_exit_code}"

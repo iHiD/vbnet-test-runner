@@ -74,6 +74,6 @@ COPY shapes/ shapes/
 COPY bin/build-shapes.sh bin/
 RUN --mount=type=bind,from=build,source=/r2r-packages,target=/r2r-packages sh bin/build-shapes.sh
 
-COPY bin/build-program.sh bin/run-program.sh bin/
+COPY bin/build-program.sh bin/run-program.sh bin/program_errors.awk bin/
 
 ENTRYPOINT ["sh", "/opt/test-runner/bin/run.sh"]

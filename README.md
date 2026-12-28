@@ -108,10 +108,46 @@ The program inherits them, and its library uses them to send each call to the ca
 The program's output, error output and exit code are passed on unchanged.
 A caller that runs one program several times calls `build-program.sh` once and `run-program.sh` each time.
 
-`bin/build-program.sh` and `bin/run-program.sh` each start by sending one line on the calls pipe, which names the runner's features: `@launched`, then `tests.results_per_test`, `tests.task_ids`, `programs.stdout` and `programs.executed_lines`, separated by tabs.
+`bin/build-program.sh` and `bin/run-program.sh` each start by sending one line on the calls pipe, which names the runner's features: `@launched`, then `tests.results_per_test`, `tests.task_ids`, `programs.stdout`, `programs.executed_lines` and `programs.structured_errors`, separated by tabs.
 With `programs.executed_lines`, the program sends a `line_started` event for each line of `Program.vb` as it runs, and a `variable_changed` event for each variable that a line changed.
 `build-program.sh` prepares that: it rewrites the compiled program straight after the compiler runs.
 Read [docs/programs/executed_lines.md](docs/programs/executed_lines.md) for the events and how the trace works.
+
+### Errors (`programs.structured_errors`)
+
+When the program doesn't build, `bin/build-program.sh` sends an `@error_raised` event for each error.
+When the program stops with an exception that nothing caught, `bin/run-program.sh` sends one.
+The event's fields are the kind, the line, the type and the message, then pairs of a name and a value.
+Each field is escaped, so a tab is written `\t`, a new line `\n` and a backslash `\\`.
+
+| Field | Build error | Exception |
+|---|---|---|
+| kind | `compile` | `runtime` |
+| line | The line the compiler names | The innermost line of `Program.vb` in the stack trace, or empty |
+| type | The compiler's code, such as `BC30451` | The exception's type, such as `System.IndexOutOfRangeException` |
+| message | The compiler's message | The exception's message, with any inner exception after it |
+| `file` | The file the compiler names | `Program.vb`, when the line is known |
+| `start_column` | The column the compiler names, counted from 1 | Not sent |
+| `raw` | The line MSBuild printed for this error | The exception and its stack trace, as .NET printed them |
+
+After an exception, the script sends an `@error_frame_added` event for each place in `Program.vb` in the stack trace, innermost first.
+Its fields are the line, the file and the function.
+
+```
+@error_raised	compile	3	BC30451	'Jump' is not declared. It may be inaccessible due to its protection level.	file	Program.vb	start_column	9	raw	Program.vb(3,9): error BC30451: ...
+@error_raised	compile	4	BC30451	'Hop' is not declared. It may be inaccessible due to its protection level.	file	Program.vb	start_column	32	raw	Program.vb(4,32): error BC30451: ...
+```
+
+```
+@error_raised	runtime	3	System.IndexOutOfRangeException	Index was outside the bounds of the array.	file	Program.vb	raw	Unhandled exception. ...
+@error_frame_added	3	Program.vb	First
+@error_frame_added	7	Program.vb	Count
+@error_frame_added	12	Program.vb	Main
+```
+
+[bin/program_errors.awk](bin/program_errors.awk) reads the errors from MSBuild's error lines and from the stack trace that .NET prints.
+Paths in `raw` leave out the folder the program is in.
+A program that the caller stops, or that its library stops after a failed call, sends no error.
 
 `bin/run-program-tests-in-docker.sh` builds the image and tests both scripts on each program in `program-tests/`, with a stand-in for the caller on the other end of the pipes.
 

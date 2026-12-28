@@ -2,6 +2,7 @@
 !bin/run.sh
 !bin/build-shapes.sh
 !bin/build-program.sh
+!bin/program_errors.awk
 !bin/run-program.sh
 !shapes
 
